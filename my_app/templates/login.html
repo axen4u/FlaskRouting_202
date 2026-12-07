@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<h1>Login</h1>
+
+{# Pesan error dikirim dari app.py lewat render_template("login.html", error=...) #}
+{% if error %}
+  <p class="error">{{ error }}</p>
+{% endif %}
+
+{# action memakai url_for supaya URL tidak ditulis manual #}
+<form action="{{ url_for('login') }}" method="post">
+  <label for="username">Username</label>
+  <input id="username" name="username" type="text"
+         value="{{ username|default('', true) }}" placeholder="Masukkan username">
+
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password"
+         placeholder="Masukkan password">
+
+  <button type="submit">Login</button>
+</form>
+
+<p class="hint">Halaman ini dirender oleh Flask dari <code>templates/login.html</code>.</p>
+{% endblock %}

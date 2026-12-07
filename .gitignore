@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.egg-info/
+
+# Virtual environment
+venv/
+.venv/
+env/
+Teori/venv/
+
+# Editor & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Backup file lama (sebelum perbaikan)
+my_app/.backup/
+
+# Bahan ajar (bukan bagian project)
+*.pptx
+Teori/

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Home{% endblock %}
+
+{% block content %}
+{% if user %}
+  <h1>Hello, {{ user }}!</h1>
+  <p>Welcome back. Kamu berhasil login lewat form HTML yang dirender Flask.</p>
+  <p><a href="{{ url_for('books_page') }}">Lihat daftar buku</a> &middot;
+     <a href="{{ url_for('logout') }}">Logout</a></p>
+{% else %}
+  <h1>My Flask App</h1>
+  <p>Rendered from <code>templates/index.html</code>.</p>
+  <p><a href="{{ url_for('login') }}">Masuk ke halaman login</a></p>
+{% endif %}
+{% endblock %}

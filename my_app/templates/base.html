@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{% block title %}My App{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <nav>
+    <img src="{{ url_for('static', filename='img/logo.png') }}" alt="Logo" width="24" height="24">
+    <a href="{{ url_for('index') }}">Home</a> |
+    <a href="{{ url_for('books_page') }}">Books</a> |
+    <a href="{{ url_for('login') }}">Login</a> |
+    <a href="{{ url_for('logout') }}">Logout</a>
+  </nav>
+
+  {% block content %}{% endblock %}
+
+  <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
